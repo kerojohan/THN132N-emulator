@@ -36,7 +36,7 @@ Antigravity/
 │
 ├── README.md ⭐ INICI AQUÍ
 ├── derivados/
-│   └── hx711-2/
+│   └── oregonHA/
 ├── logs/
 │   └── tuning_log.csv
 └── ESTRUCTURA_PROYECTO.md (aquest document)

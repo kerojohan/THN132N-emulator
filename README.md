@@ -107,7 +107,7 @@ P(8) = P(2) XOR 0x7
 │       └── investigation_scripts/         🔬 Scripts proves
 │
 ├── derivados/
-│   └── hx711-2/                            🧪 Projecte derivat
+│   └── oregonHA/                            🧪 Emissor Oregon validat
 ├── logs/
 │   └── tuning_log.csv
 ├── README.md                               📖 Aquesta pàgina

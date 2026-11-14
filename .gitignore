@@ -13,4 +13,11 @@ __pycache__/
 .idea/
 
 # Local secrets
-derivados/hx711-2/secrets.h
+derivados/oregonHA/secrets.h
+
+.kilo/
+logs/*
+!logs/tuning_log.csv
+derivados/oregonHA/build/
+derivados/oregonHA/__pycache__/
+*.pyc
