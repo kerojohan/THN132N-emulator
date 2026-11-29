@@ -91,7 +91,10 @@ Cuando se calculan tablas M y P de forma independiente para cada house:
 
 **Nota:** Las bajas precisiones indican que **necesitamos más datos** para cada house ID.
 
-## Conclusiones
+## Conclusiones históricas
+
+> Este documento pertenece a la fase M/P del estudio. Sus conclusiones sobre R12 y tablas universales quedan superadas por el modelo EC40 final: `q=byte3&0x0F` es estado explícito y `byte7` es CRC8.
+
 
 ### ¿Qué sabemos con certeza?
 

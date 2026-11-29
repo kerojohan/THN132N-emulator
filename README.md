@@ -135,11 +135,11 @@ P(8) = P(2) XOR 0x7
 
 ## 🔬 Metodologia
 
-### Dataset
-- **2196 trames** capturades
-- **8 House IDs** diferents
-- **Rang**: -16.0°C a +61.4°C
-- **Període**: 13 dies (20 nov - 3 des 2025)
+### Dataset final
+- **`analysis/ec40_capturas_validated.csv`**: 2192 payloads EC40 válidos
+- **House IDs y canales**: separados desde los campos del payload
+- **Rango histórico**: -16,0 a 61,4 °C
+- **Cuatro filas corruptas** excluidas del dataset canónico
 
 ### Proves Realitzades
 - **CRC variants**: 512 proves (256 polinomis × 2 inits)
@@ -148,14 +148,32 @@ P(8) = P(2) XOR 0x7
 - **Combinacions**: >19,000 variants
 - **TOTAL**: >20,000 proves documentades
 
-### Resultats
-- **R1/M**: 100% precisió amb fórmula universal
-- **P**: 86.79% precisió amb LUT optimitzada
-- **Memòria**: Reducció 83% (2400 → 409 bytes)
+### Resultados finales
+- **Checksum byte6**: validado sobre el dataset limpio
+- **CRC8 byte7**: validado sobre el dataset limpio
+- **Payloads válidos**: 2192 de 2196 filas históricas
+- **Generador canónico**: `tools/ec40_profile_generator.py`
 
 ---
 
-## 🎓 Payload Complet (16 nibbles)
+## Payload EC40 final (16 nibbles)
+
+```text
+0..3  EC40
+4     canal
+5..6  House ID
+7     q: estado/batería explícito
+8..10 temperatura BCD
+11    signo/flags
+12..13 checksum byte6
+14..15 CRC byte7
+```
+
+El generador final recibe `q` explícitamente; no lo trata como un valor calculable universalmente.
+
+<!-- Historical payload documentation follows. -->
+
+## Payload histórico (16 nibbles)
 
 ```
 Pos  Nibble   Descripció
@@ -236,7 +254,7 @@ python3
 |---------|-------|
 | Total trames testades | 2196 |
 | Matches | 1906 |
-| **Precisió global** | **86.79%** |
+| **Validación dataset limpio** | **2192/2192 payloads canónicos** |
 | Precisió R1 | 100% |
 | Precisió M | 100% |
 | Precisió P (dins rang LUT) | 90.0% |
@@ -291,11 +309,11 @@ Investigació i implementació original.
 
 ---
 
-**Versió**: 1.0 Final (Desembre 2025)  
-**Commit**: 5b5f52d  
-**Autor**: Investigació amb Antigravity AI  
-**Dataset**: 2196 trames verificades  
-**Precisió**: 86.79%
+**Estado**: Estudio EC40 finalizado
+**Dataset canónico**: `analysis/ec40_capturas_validated.csv`
+**Implementación**: `tools/ec40_profile_generator.py`
+**Firmware estable**: submódulo `oregonHA`, commit `702108b`
+
 
 ---
 

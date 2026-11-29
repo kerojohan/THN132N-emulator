@@ -1,5 +1,8 @@
-# Reverse Engineering del Protocol Oregon Scientific THN132N
-## Anàlisi Exhaustiva i Desenvolupament de Generador Universal
+# Archivo histórico — Reverse Engineering Oregon Scientific THN132N
+
+> Este documento conserva el estudio M/P original. El resultado final corregido está en `EC40_ESTADO_FINAL.md`; las afirmaciones de generador universal y rolling code de este archivo son históricas.
+
+## Anàlisi històrica i desenvolupament de generador
 
 ### Treball Final d'Investigació
 
@@ -519,7 +522,9 @@ ESP32(gen) → FS1000A → RTL-SDR → rtl_433
 - Optimització significativa de recursos
 - Codi obert per comunitat
 
-### 12.4 Limitacions
+### 12.4 Limitacions històriques
+
+> Esta sección pertenece al generador M/P anterior. No es la especificación final.
 
 1. **Precisió de P**: 86.79% (no 100%)
    - Causes: Temperatures fora de rang LUT

@@ -1,13 +1,10 @@
-# 02 - Table Analysis / Análisis de Tablas
+# 02 - Table Analysis / Análisis histórico de tablas
 
-Scripts para calcular y analizar las tablas de codificación M y P del protocolo Oregon THN132N.
+Estos scripts conservan el reverse engineering preliminar M/P. No son la implementación final del protocolo EC40; el generador final está en `tools/ec40_profile_generator.py`.
 
-## Concepto
+## Estado
 
-El sensor usa dos tablas para codificar la temperatura:
-- **Tabla M**: Mapea temperatura entera → valor M
-- **Tabla P**: Mapea temperatura décima (0-9) → valor P
-- **R12**: Valor de 12 bits calculado como `R12 = M[e] XOR P[d]`
+El modelo M/P fue una representación útil durante la investigación, pero mezcla el estado `q` con una proyección histórica de R12. El payload real usa checksum Oregon en `byte6` y CRC8 en `byte7`; véase `docs/general/EC40_ESTADO_FINAL.md`.
 
 ## Scripts Principales
 
@@ -75,8 +72,8 @@ Los análisis generan archivos markdown y texto con:
 - Comparaciones entre métodos de cálculo
 - Lookup tables en formato JSON
 
-## Hallazgos Clave
+## Estado final
 
-- **Tabla M**: Universal con 68.26% de precisión (75 temperaturas, -16°C a 61°C)
-- **Tabla P Base**: House 3 con 83.76% de precisión
-- **Derivación**: Algunas tablas P se derivan mediante XOR de la base
+- Los resultados M/P son material histórico y dependen del estado `q` observado.
+- No se afirma una LUT universal para todos los House ID/canales.
+- La implementación final calcula el checksum y el CRC8 directamente.

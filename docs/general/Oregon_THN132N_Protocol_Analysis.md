@@ -1,11 +1,11 @@
 # Análisis del Protocolo Oregon Scientific THN132N: Tablas M/P y House ID
 
 **Fecha:** 02 de Diciembre de 2025
-**Estado:** Confirmado experimentalmente (actualizado Febrer 2026)
+**Estado:** Archivo histórico; el modelo final está en `EC40_ESTADO_FINAL.md`.
 
 ## 1. Resumen Ejecutivo
 
-Se ha confirmado que las tablas de codificación (M y P) del sensor THN132N **sí se pueden generalizar** mediante transformaciones XOR, y que el generador funciona **para cualquier House ID y canal** cuando se aplican dichas transformaciones.
+El análisis histórico estudió tablas M/P y transformaciones XOR. Esas hipótesis no son la especificación final; la implementación final usa el checksum Oregon y el CRC8 EC40 documentados en `EC40_ESTADO_FINAL.md`.
 
 En la práctica, el emulador genera tramas válidas para distintos House IDs y canales, verificadas con decodificación rtl_433 y aceptación por la consola BAR206.
 
@@ -125,4 +125,4 @@ P_TABLE = [x ^ 0x075 for x in P_BASE]
 
 ## 7. Conclusión Final
 
-El protocolo Oregon Scientific v2.1 para el sensor THN132N incluye un mecanismo de ofuscación basado en el House ID, **pero es derivable** a partir de una base común mediante transformaciones XOR. Con esta lógica, el generador funciona para **cualquier House ID y canal**, validado experimentalmente.
+El protocolo Oregon Scientific v2.1 usa el House ID en el payload y un estado `q` explícito. El checksum y el CRC8 son reproducibles; no se afirma una fórmula universal para deducir `q` a partir del House ID.
