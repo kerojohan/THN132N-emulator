@@ -123,5 +123,5 @@ Consulta `analysis/05_documentation/` per veure documents històrics del procés
 ---
 
 **Versión**: Perfil final 2026-11-29
-**Firmware**: `oregonHA`, rama `esp32wroom-cc1101`, commit `9da137b`
+**Firmware**: `oregonHA`, rama `esp32wroom-cc1101`, commit `6828b3d`
 **Perfil RF**: ID 247, canal 1, dos tramas por emisión, una ráfaga, 39 s
