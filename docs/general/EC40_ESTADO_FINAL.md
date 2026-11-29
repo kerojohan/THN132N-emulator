@@ -55,14 +55,14 @@ Ejemplo:
 
 ```bash
 python3 tools/ec40_profile_generator.py \
-  --house 86 --channel 4 --q 8 --temperature 20.1
+  --house 247 --channel 1 --q 8 --temperature 20.1
 ```
 
 ## Alcance
 
 Se pueden generar temperaturas BCD en `-99.9..99.9 °C` para cualquier House ID y canal válido si se conoce `q`. La aceptación por un monitor BAR206 debe verificarse físicamente para cada perfil utilizado.
 
-El firmware probado mantiene `channel=1`, `House ID=247`, `q=0x8` y usa checksum/CRC8 EC40. La versión estable restaurada es el commit del submódulo `767996f`.
+El firmware final probado mantiene `channel=1`, `House ID=247`, `q=0x8` y usa checksum/CRC8 EC40. Emite dos tramas idénticas por ráfaga, una sola ráfaga por ciclo, cada 39 s. La fase de emisión se conserva en NVS durante reinicios y OTA. La versión estable es `oregonHA`, rama `esp32wroom-cc1101`, commit `6fb34be`.
 
 ## Material histórico
 

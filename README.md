@@ -23,17 +23,22 @@ Un generador per al protocol de sensors Oregon Scientific THN132N (ID: EC40), de
 
 ## 🚀 Inici Ràpid
 
-### Opció 1: Arduino/ESP32 (Recomanat)
+### Perfil final desplegado: ESP32-WROOM + CC1101
+
+El firmware operativo está en el subproyecto `derivados/oregonHA`, rama `esp32wroom-cc1101`.
 
 ```cpp
-// Fitxer: firmware/esp32/oregon_transmitter_universal.ino
-#define DEVICE_ID  255    // House Code (0-255)
-#define CHANNEL    4      // Posició física 3 en THN132N/BAR206
-#define ROLLING_CODE 0x2  // Rolling code (0,1,2,8)
-
-// Compilar i pujar a ESP32
-// Connectar DS18B20 al pin configurat
+const uint8_t OREGON_DEVICE_ID = 247;
+const uint8_t OREGON_CHANNEL = 1;
+const uint8_t OREGON_Q_STATE = 0x8;
+const uint8_t OREGON_FRAME_REPEATS = 2;
+const uint8_t OREGON_SEND_BURSTS = 1;
+const uint32_t OREGON_CONTINUOUS_PERIOD_MS = 39000;
 ```
+
+El perfil genera una ráfaga con dos tramas idénticas, separadas por el gap interno Oregon, cada 39 s. La fase se conserva en NVS durante reinicios y actualizaciones OTA.
+
+Para generar payloads de prueba se usa `tools/ec40_profile_generator.py`.
 
 ### Opció 2: Python
 
@@ -90,13 +95,13 @@ P(8) = P(2) XOR 0x7
 │   └── easyeda/                            📐 PCB i esquemes
 │
 ├── firmware/
-│   ├── esp32/
-│   │   └── oregon_transmitter_universal.ino  ⭐ GENERADOR ARDUINO
-│   └── attiny/
-│       └── attiny85THN132N_aht20.ino
+│   ├── esp32/                               🧪 Prototipos históricos
+│   └── attiny/                              🧪 Firmware alternativo
+│
+├── derivados/oregonHA/                     ⭐ FIRMWARE FINAL DESPLEGADO
 │
 ├── analysis/
-│   ├── ec40_capturas_merged.csv          📊 Dataset (2196 trames)
+│   ├── ec40_capturas_validated.csv       📊 Dataset canónico (2192 válidos)
 │   └── 04_universal_mp_analysis/
 │       ├── Docs/ ⭐                        📚 DOCUMENTACIÓ TÈCNICA
 │       │   ├── README.md                    Guia tècnica
@@ -117,15 +122,16 @@ P(8) = P(2) XOR 0x7
 
 ## 📖 Documentació
 
-### Documentació Principal (Carpeta docs/general/)
-- **[docs/general/Documentació Final.md](docs/general/Documentació%20Final.md)** - Document final del projecte
-- **[docs/general/METODOLOGIA_DETALLADA.md](docs/general/METODOLOGIA_DETALLADA.md)** - Metodologia científica completa
-- **[docs/general/Oregon_THN132N_Protocol_Analysis.md](docs/general/Oregon_THN132N_Protocol_Analysis.md)** - Anàlisi protocol
-- **[ESTRUCTURA_PROYECTO.md](ESTRUCTURA_PROYECTO.md)** - Mapa complet del projecte
+### Documentación principal
+- **[docs/general/EC40_ESTADO_FINAL.md](docs/general/EC40_ESTADO_FINAL.md)** - Especificación final del protocolo y perfil desplegado
+- **[derivados/oregonHA/README.md](derivados/oregonHA/README.md)** - Firmware, cableado, OTA y validación SDR
+- **[docs/general/Documentació Final.md](docs/general/Documentació%20Final.md)** - Investigación histórica M/P
+- **[docs/general/Oregon_THN132N_Protocol_Analysis.md](docs/general/Oregon_THN132N_Protocol_Analysis.md)** - Análisis histórico
+- **[ESTRUCTURA_PROYECTO.md](ESTRUCTURA_PROYECTO.md)** - Mapa completo del proyecto
 
-### Documentació Tècnica
-- **[README.md](analysis/04_universal_mp_analysis/Docs/README.md)** - Guia tècnica completa
-- **[oregon_p_lut_complete.py](analysis/04_universal_mp_analysis/Docs/oregon_p_lut_complete.py)** - LUT Python funcional
+### Material histórico de reverse engineering
+- **[README.md](analysis/04_universal_mp_analysis/Docs/README.md)** - Análisis M/P histórico
+- **[oregon_p_lut_complete.py](analysis/04_universal_mp_analysis/Docs/oregon_p_lut_complete.py)** - LUT histórica
 
 ### Verificació i Proves
 - **[verification_table.md](analysis/04_universal_mp_analysis/Docs/verification_table.md)** - 2196 trames verificades
@@ -190,26 +196,22 @@ Pos  Nibble   Descripció
 15   X        Postamble
 ```
 
-### Validació BAR206 canal físic 3
+### Perfil final desplegado
 
-La posició física `3` del THN132N original no aparece como `3` en el payload EC40: `rtl_433` la decodifica como `channel=4` porque el nibble de canal usa valores `1`, `2`, `4`.
-
-Captura del sensor original:
+El producto final es el firmware `derivados/oregonHA`, rama `esp32wroom-cc1101`, commit `6fb34be`.
 
 ```text
-raw=555555559995a5a6aaa65555a9a9aa5aaa5a666999
-EC40=ec404ff88030359a
-temp=30.8°C channel=4 id=255 r12=0x89A
+House ID: 247
+Canal EC40: 1
+q: 0x8
+Tramas por ráfaga: 2
+Ráfagas por ciclo: 1
+Periodo: 39 s
 ```
 
-Configuración validada en receptor BAR206:
+El emisor original observado con SDR fue `id=64`, canal 1. El clon final fue observado como `id=247`, canal 1, con dos decodificaciones consecutivas por emisión y periodo de 39 s. La segunda ráfaga separada 9 s se eliminó por ser un error de implementación.
 
-```cpp
-static uint8_t CHANNEL = 4;
-static uint8_t DEVICE_ID = 255;
-```
-
-Para esta combinación se aplica `R12 ^= 0x9E1` antes de insertar R12 en el mensaje. La emulación se verificó con SDR/`rtl_433` como `Oregon-THN132N`, `channel=4`, `id=255`, SNR aproximado `19 dB`, y fue aceptada por la pantalla BAR206.
+Las capturas con `channel=4` e `id=255` pertenecen a una fase experimental histórica y no describen el firmware final.
 
 ---
 
@@ -217,21 +219,19 @@ Para esta combinación se aplica `R12 ^= 0x9E1` antes de insertar R12 en el mens
 
 ### Arduino/ESP32
 
-**Hardware necessari**:
-- ESP32 DevKit
-- Sensor DS18B20 (lectura temperatura)
-- Transmissor FS1000A (433 MHz)
+**Hardware final**:
+- ESP32-WROOM
+- CC1101 a 433 MHz
+- Fuente de temperatura HTTP
 
-**Pins**:
-- DS18B20: GPIO 5
-- FS1000A: GPIO 4
+**CC1101**:
+- SCK: GPIO18
+- MISO: GPIO19
+- MOSI: GPIO23
+- CSN: GPIO5
+- GDO0: GPIO4
 
-**Configuració**: Editar a `firmware/esp32/oregon_transmitter_universal.ino`
-```cpp
-static uint8_t CHANNEL    = 4;
-static uint8_t DEVICE_ID  = 255;
-static uint8_t ROLLING_CODE = 0x2;
-```
+La configuración operativa está en `derivados/oregonHA/config.h`. El firmware final usa `ID 247`, canal 1, `q=0x8`, dos repeticiones internas, una sola ráfaga y periodo de 39 s.
 
 ### Python
 
@@ -242,7 +242,7 @@ python3 tools/ec40_profile_generator.py \
   --house 247 --channel 1 --q 8 --temperature 20.5
 ```
 
-`q` es el estado explícito de la trama. Las LUT M/P de `analysis/04_universal_mp_analysis/` son material histórico.
+`q` es el estado explícito de la trama. El perfil desplegado usa `house=247`, `channel=1` y `q=8`. Las LUT M/P de `analysis/04_universal_mp_analysis/` son material histórico.
 
 ---
 
@@ -310,7 +310,7 @@ Investigació i implementació original.
 **Estado**: Estudio EC40 finalizado
 **Dataset canónico**: `analysis/ec40_capturas_validated.csv`
 **Implementación**: `tools/ec40_profile_generator.py`
-**Firmware estable**: submódulo `oregonHA`, commit `702108b`
+**Firmware estable**: subproyecto `oregonHA`, rama `esp32wroom-cc1101`, commit `6fb34be`
 
 
 ---

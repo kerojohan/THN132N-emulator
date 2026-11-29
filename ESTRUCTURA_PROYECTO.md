@@ -12,15 +12,15 @@ Antigravity/
 │   └── easyeda/                            📐 PCB i esquemes
 │
 ├── firmware/
-│   ├── esp32/
-│   │   ├── oregon_transmitter_universal.ino  ⭐ GENERADOR FINAL
-│   │   └── oregon_transmitter.ino            (versió amb LUTs)
-│   └── attiny/
+│   ├── esp32/                               🧪 Prototipos históricos
+│   │   ├── oregon_transmitter_universal.ino
+│   │   └── oregon_transmitter.ino
+│   └── attiny/                              🧪 Firmware alternativo
 │       ├── attiny85THN132N.ino
 │       └── attiny85THN132N_aht20.ino
 │
 ├── analysis/
-│   ├── ec40_capturas_merged.csv          📊 Dataset (2196 trames)
+│   ├── ec40_capturas_validated.csv       📊 Dataset canónico (2192 válidos)
 │   ├── oregon_p_table_247.h              LUT empírica
 │   │
 │   └── 04_universal_mp_analysis/
@@ -36,43 +36,44 @@ Antigravity/
 │
 ├── README.md ⭐ INICI AQUÍ
 ├── derivados/
-│   └── oregonHA/
+│   └── oregonHA/                            ⭐ Firmware final desplegado
 ├── logs/
 │   └── tuning_log.csv
 └── ESTRUCTURA_PROYECTO.md (aquest document)
 ```
 
-## ⭐ ARXIUS CLAU - COMENÇAR AQUÍ
+## ⭐ ARCHIVOS CLAVE - EMPEZAR AQUÍ
 
-### 1. Implementació Arduino (RECOMANAT)
-**`firmware/esp32/oregon_transmitter_universal.ino`**
-- Generador final validat per qualsevol House ID i canal
-- Inclou LUT de P optimitzada (405 punts)
-- Transformacions XOR per rolling codes
-- 86.79% precisió verificada
+### 1. Firmware desplegado (RECOMENDADO)
+**`derivados/oregonHA/oregonHA.ino`**
+- Perfil ESP32-WROOM + CC1101
+- House ID 247, canal 1, `q=0x8`
+- Dos tramas por ráfaga, una ráfaga por ciclo, periodo de 39 s
+- OTA en `oregon-http.local` / `192.168.1.52`
 
-### 2. Documentació General
-**`docs/general/`** - Carpeta arrel
-- `Documentació Final.md` - Document final del projecte
-- `METODOLOGIA_DETALLADA.md` - Metodologia científica completa
-- `Oregon_THN132N_Protocol_Analysis.md` - Anàlisi protocol
+Los sketches de `firmware/esp32/` son prototipos históricos de generación y no deben usarse para actualizar el emisor desplegado.
 
-### 3. Documentació Tècnica
+### 2. Documentación general
+**`docs/general/`**
+- `EC40_ESTADO_FINAL.md` - Especificación final y perfil desplegado
+- `Documentació Final.md` - Investigación histórica M/P
+- `METODOLOGIA_DETALLADA.md` - Metodología científica
+- `Oregon_THN132N_Protocol_Analysis.md` - Análisis histórico
+
+### 3. Material histórico de reverse engineering
 **`analysis/04_universal_mp_analysis/Docs/`**
-- `README.md` - Guia tècnica completa
-- `oregon_p_lut_complete.py` - LUT Python funcional
-- `verification_table.md/.csv` - Verificació 2196 trames
-- `p_algorithm_tests.md` - >20,000 proves documentades
-**`analysis/04_universal_mp_analysis/Docs/oregon_p_lut_complete.py`**
-- LUT completa de P (405 punts)
-- Funció `get_p(temp_celsius, nib7)`
-- Taula de transformacions XOR
+- `README.md` - Guía técnica histórica
+- `oregon_p_lut_complete.py` - LUT histórica
+- `verification_table.md/.csv` - Verificación de capturas
+- `p_algorithm_tests.md` - Pruebas documentadas
 
-### 4. Verificació
-**`analysis/04_universal_mp_analysis/Docs/verification_table.md`**
-- Comparació 2196 trames capturades vs generades
-- Estadístiques per House i Rolling Code
-- Anàlisi d'errors
+Este material conserva el camino de investigación; la implementación canónica es `tools/ec40_profile_generator.py`.
+
+### 4. Verificación
+**`tools/validate_ec40_dataset.py`** y **`tools/ec40_profile_generator.py`**
+- Validación checksum/CRC8 del dataset canónico
+- Generación del payload EC40 final
+- Verificación reproducible de 2192 payloads válidos
 
 ## 🔬 Arxius d'Investigació
 
@@ -86,22 +87,18 @@ Tots els scripts a `analysis/04_universal_mp_analysis/` són part del procés d'
 
 Aquests scripts van ser necessaris per arribar a la solució però **NO cal executar-los** per utilitzar el generador final.
 
-## 🚀 Ús Ràpid
+## Uso rápido
 
-### Opció 1: Arduino (Recomanat)
-1. Obre `firmware/esp32/oregon_transmitter_universal.ino`
-2. Configura `DEVICE_ID`, `CHANNEL`, `ROLLING_CODE`
-3. Compila i puja a ESP32
-4. Connecta DS18B20 al pin configurat
+### Firmware final
+1. Abre `derivados/oregonHA/` en Arduino CLI.
+2. Compila con `esp32:esp32:esp32`.
+3. Verifica que el objetivo OTA es `oregon-http` en `192.168.1.52`.
+4. Usa la rama `esp32wroom-cc1101` del subproyecto.
 
-### Opció 2: Python
-```python
-from oregon_p_lut_complete import get_p
-
-# Exemple
-temp_c = 20.5
-nib7 = 0x2
-p = get_p(temp_c, nib7)
+### Generador Python
+```bash
+python3 tools/ec40_profile_generator.py \
+  --house 247 --channel 1 --q 8 --temperature 20.5
 ```
 
 ## 📊 Descobriments Clau
@@ -117,7 +114,7 @@ p = get_p(temp_c, nib7)
 
 Consulta `analysis/05_documentation/` per veure documents històrics del procés d'investigació.
 
-## ❓ Suport
+## Soporte
 
 - **Documentació tècnica**: `analysis/04_universal_mp_analysis/Docs/README.md`
 - **Proves detallades**: `analysis/04_universal_mp_analysis/Docs/p_algorithm_tests.md`
@@ -125,6 +122,6 @@ Consulta `analysis/05_documentation/` per veure documents històrics del procés
 
 ---
 
-**Versió**: Final 2025-12-05  
-**Precisió**: 86.79% (2196 trames verificades)  
-**Optimització**: 83% reducció memòria vs LUTs originals
+**Versión**: Perfil final 2026-11-29
+**Firmware**: `oregonHA`, rama `esp32wroom-cc1101`, commit `6fb34be`
+**Perfil RF**: ID 247, canal 1, dos tramas por emisión, una ráfaga, 39 s

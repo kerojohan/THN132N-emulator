@@ -1,7 +1,9 @@
 # Análisis del Protocolo Oregon Scientific THN132N: Tablas M/P y House ID
 
 **Fecha:** 02 de Diciembre de 2025
-**Estado:** Archivo histórico; el modelo final está en `EC40_ESTADO_FINAL.md`.
+**Estado:** Archivo histórico; no es la configuración de despliegue. El modelo y el perfil final están en `EC40_ESTADO_FINAL.md` y `derivados/oregonHA/README.md`.
+
+> Perfil final desplegado: House ID `247`, canal `1`, `q=0x8`, dos tramas por emisión, una sola ráfaga por ciclo y periodo de `39 s`. Las referencias a House ID `255` y canal `4` de este documento pertenecen a experimentos históricos.
 
 ## 1. Resumen Ejecutivo
 
@@ -103,8 +105,8 @@ R12 ^= 0x9E1;
 
 El frame emitido por ESP32-C3/CC1101 se validó con `rtl_433` como `Oregon-THN132N`, `channel=4`, `id=255`, temperatura correcta y SNR aproximado de 19 dB.
 
-### Estrategia Recomendada
-Para emular el sensor con un microcontrolador (ESP32/ATtiny):
+### Estrategia histórica no desplegable
+El procedimiento siguiente conserva el enfoque M/P investigado, pero no debe usarse para el firmware final. Para emular el sensor con el producto actual, usar `derivados/oregonHA/` y `docs/general/EC40_ESTADO_FINAL.md`.
 
 1.  **Generar R12 a partir de la tabla base** y aplicar la **transformación XOR** correspondiente al House ID y nib7.
 2.  **Validar** con rtl_433 y/o BAR206 al cambiar House ID y canal.
