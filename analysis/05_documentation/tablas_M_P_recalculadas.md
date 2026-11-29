@@ -1,4 +1,6 @@
-# Tablas M y P Recalculadas
+# Archivo histórico — Tablas M y P Recalculadas
+
+> Este informe documenta una fase intermedia con 68,26% de precisión. No es la especificación final EC40.
 
 **Fecha de generación:** ec40_capturas_merged.csv
 

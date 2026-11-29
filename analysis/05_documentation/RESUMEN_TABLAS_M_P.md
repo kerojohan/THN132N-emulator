@@ -1,4 +1,6 @@
-# Análisis de Tablas M y P - Oregon Scientific THN132N
+# Archivo histórico — Análisis de Tablas M y P - Oregon Scientific THN132N
+
+> Informe intermedio conservado para trazabilidad. El modelo final usa checksum/CRC8 EC40; no usar estas tablas como especificación.
 
 ## Resumen Ejecutivo
 

@@ -1,4 +1,6 @@
-# Tablas M y P Universales
+# Archivo histórico — Tablas M y P Universales
+
+> El título refleja una hipótesis histórica, no la especificación final. Véase `docs/general/EC40_ESTADO_FINAL.md`.
 
 ## Tabla P[d] - Décimas
 
