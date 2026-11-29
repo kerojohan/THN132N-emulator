@@ -193,6 +193,10 @@ No ajustar usando una única medición con umbral bajo: el ruido genera grupos f
 
 El perfil configurado no debe considerarse validado para BAR206 solo porque `rtl_433` decodifique. La validación final es que el monitor muestre temperatura durante horas, incluyendo después de una emisión y después de un reinicio controlado.
 
+## OTA
+
+El firmware final se encuentra en el repositorio remoto `oregonHA`, commit `b2da8a6`, referenciado por este proyecto en `derivados/oregonHA`.
+
 ## OTA y USB
 
 Comprobar el objetivo antes de subir:
