@@ -235,34 +235,32 @@ static uint8_t ROLLING_CODE = 0x2;
 
 ### Python
 
-**Instal·lació**:
-```bash
-# Copiar LUT
-cp analysis/04_universal_mp_analysis/Docs/oregon_p_lut_complete.py .
+El generador final usa el payload EC40 protocolario:
 
-# Usar
-python3
->>> from oregon_p_lut_complete import get_p
->>> p = get_p(20.5, 0x2)
+```bash
+python3 tools/ec40_profile_generator.py \
+  --house 247 --channel 1 --q 8 --temperature 20.5
 ```
+
+`q` es el estado explícito de la trama. Las LUT M/P de `analysis/04_universal_mp_analysis/` son material histórico.
 
 ---
 
-## 📈 Verificació
+## Verificación final
 
-| Mètrica | Valor |
+| Métrica | Valor |
 |---------|-------|
-| Total trames testades | 2196 |
-| Matches | 1906 |
-| **Validación dataset limpio** | **2192/2192 payloads canónicos** |
-| Precisió R1 | 100% |
-| Precisió M | 100% |
-| Precisió P (dins rang LUT) | 90.0% |
+| Filas históricas | 2196 |
+| Payloads válidos | 2192 |
+| Payloads con checksum y CRC8 correctos | 2192/2192 |
+| Payloads corruptos excluidos | 4 |
 
-**Verificació per House ID**:
-- House 247: 87.4% (n=1534)
-- House 3: 84.3% (n=472)
-- House 92: 87.8% (n=90)
+La validación se ejecuta con:
+
+```bash
+python3 tools/validate_ec40_dataset.py
+python3 tools/ec40_profile_generator.py --validate --csv analysis/ec40_capturas_validated.csv
+```
 
 ---
 
