@@ -11,24 +11,37 @@ En la práctica, el emulador genera tramas válidas para distintos House IDs y c
 
 Actualización experimental 2026-08-11: la posición física 3 del selector THN132N se codifica en EC40 como `channel=4` (valores válidos `1`, `2`, `4`). Se capturó el sensor original como `EC40=ec404ff88030359a`, `temp=30.8°C`, `channel=4`, `id=255`, `R12=0x89A`; la emulación BAR206 aceptada usa `DEVICE_ID=255`, `CHANNEL=4` y ajuste `R12 ^= 0x9E1`.
 
-## 2. El Algoritmo de Codificación
+## 2. Estructura y algoritmo final
 
-El sensor utiliza un valor intermedio de 12 bits, denominado **R12**, para codificar la temperatura. Este valor se distribuye en el mensaje EC40.
+El payload EC40 tiene ocho bytes:
 
-La fórmula fundamental es:
+```text
+byte 0..1  EC40
+byte 2     canal[7:4] | House ID[3:0]
+byte 3     House ID[7:4] | q[3:0]
+byte 4..5  temperatura BCD y signo
+byte 6     checksum Oregon v2.1
+byte 7     CRC8 adicional
 ```
-R12 = M[e] XOR P[d]
-```
-Donde:
-*   `e`: Parte entera de la temperatura (-16 a +61 °C).
-*   `d`: Parte decimal de la temperatura (0 a 9).
-*   `M[e]`: Valor de la tabla M para la parte entera.
-*   `P[d]`: Valor de la tabla P para la décima.
 
-### El Descubrimiento Clave
-Las tablas `M` y `P` **varían según el House ID**, pero **se derivan de una base común** mediante transformaciones XOR estables.
-*   **House ID:** Un valor de 8 bits generado aleatoriamente al insertar las pilas.
-*   El sensor utiliza este House ID como "semilla" para alterar las tablas base.
+`q` es un estado explícito observado en la trama. No se ha demostrado que pueda derivarse de House ID, canal y temperatura; el generador lo recibe como parámetro.
+
+El checksum es:
+
+```text
+S = sum(nibbles(byte0..byte5)) & 0xFF
+byte6 = ((S & 0x0F) << 4) | (S >> 4)
+```
+
+El byte 7 usa CRC8 MSB-first:
+
+```text
+init=0x4A, polynomial=0x07, xorout=0x59
+entrada=[(canal<<4)|q, (décima<<4)|unidades, (decenas<<4)|signo]
+```
+
+La implementación canónica está en `tools/ec40_profile_generator.py`. Las tablas M/P y las transformaciones XOR se conservan como material histórico del reverse engineering, no como algoritmo final universal.
+
 
 ## 3. Evidencia Experimental
 

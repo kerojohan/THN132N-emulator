@@ -22,10 +22,11 @@ python3 merge_ec40_csvs.py file1.csv file2.csv ... -o output.csv
 
 ## Datasets
 
-Los datasets CSV se encuentran en el directorio raíz de `analysis/`:
+El dataset canónico validado es:
 
-- **`ec40_live.csv`** - Capturas en tiempo real (~120 tramas)
-- **`ec40_capturas_merged.csv`** - Dataset consolidado (2197 tramas, 8 house IDs, -16°C a 61°C)
+- **`analysis/ec40_capturas_validated.csv`** — 2.192 payloads EC40 válidos; checksum y CRC8 correctos.
+
+El fichero `ec40_capturas_merged.csv` conserva 2.196 filas históricas, incluyendo cuatro lecturas corruptas de `byte7`. Los logs crudos se conservan para auditoría.
 
 ## Formato CSV
 

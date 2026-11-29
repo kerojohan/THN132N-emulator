@@ -1,3 +1,7 @@
+# Archivo histórico: análisis M/P
+
+> Este documento conserva resultados intermedios del reverse engineering. No describe la implementación final. Las afirmaciones de generador universal, LUT M/P universal y `nib7` como rolling code quedan superadas por el modelo EC40 checksum/CRC8 documentado en `docs/general/EC40_ESTADO_FINAL.md`.
+
 # Conclusió Final: Generador Universal
 
 ## Anàlisi Exhaustiva de 28 House IDs

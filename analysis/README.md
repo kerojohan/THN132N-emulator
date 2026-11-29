@@ -1,6 +1,8 @@
-# EC40 LUT Suite - Estructura de Carpetas
+# EC40 — estudio final y material histórico
 
-Este directorio contiene todos  los scripts y documentación relacionados con el análisis del protocolo Oregon Scientific THN132N (EC40).
+Este directorio contiene el dataset validado y el material histórico de reverse engineering del protocolo Oregon Scientific THN132N (EC40).
+
+La implementación final está en `tools/ec40_profile_generator.py`; las carpetas `02_table_analysis`, `03_house_correlation` y `04_universal_mp_analysis` conservan experimentos M/P anteriores y no definen el algoritmo final.
 
 ## 📁 Estructura
 

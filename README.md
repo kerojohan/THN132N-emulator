@@ -1,10 +1,8 @@
-# Oregon Scientific THN132N - Universal Emulator
+# Oregon Scientific THN132N - EC40 Emulator
 
-**Generador per Oregon Scientific THN132N basat en reverse engineering exhaustiu**
+**Emulador y estudio final del protocolo Oregon Scientific v2.1 para THN132N/EC40.**
 
-[![Version](https://img.shields.io/badge/version-1.0-blue)]()
-[![Accuracy](https://img.shields.io/badge/accuracy-86.79%25-green)]()
-[![Memory](https://img.shields.io/badge/memory-83%25_reduction-brightgreen)]()
+Estado: implementación checksum/CRC8 validada contra 2.192 payloads EC40 válidos.
 
 ---
 
@@ -12,13 +10,14 @@
 
 Un generador per al protocol de sensors Oregon Scientific THN132N (ID: EC40), desenvolupat mitjançant reverse engineering complet del protocol amb >20,000 proves algorísmiques.
 
-**Resultats clau**:
-- ✅ Fórmules universals per checksums R1 i M (100% precisió)
-- ✅ Transformacions XOR constants per checksum P (valides per variants de nib7 analitzades)
-- ✅ Reducció del 83% en memòria necessària
-- ✅ 86.79% precisió global verificada (2196 trames)
-- ✅ Funciona per qualsevol House ID i canal (validat)
-- ✅ Validació BAR206/THN132N: la posició física 3 es codifica com `CHANNEL=4`, amb `DEVICE_ID=255` i ajust R12 `0x9E1` per replicar el sensor original
+**Resultados finales**:
+- ✅ Checksum Oregon v2.1 de `byte6` validado
+- ✅ CRC8 de `byte7` validado: `init=0x4A`, polinomio `0x07`, `xorout=0x59`
+- ✅ 2.192 payloads EC40 válidos comprobados; 4 lecturas corruptas excluidas
+- ✅ Canales Oregon válidos: `1`, `2` y `4`
+- ✅ `q=byte3&0x0F` tratado como estado explícito de la sesión/sensor
+- ✅ Generador canónico: `tools/ec40_profile_generator.py`
+- ⚠️ La aceptación en BAR206 debe validarse físicamente para cada perfil de `q`
 
 ---
 

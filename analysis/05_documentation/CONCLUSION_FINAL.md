@@ -1,3 +1,7 @@
+# Archivo histórico: derivación de tablas M y P
+
+> Este documento es histórico. Las tablas M/P y las transformaciones XOR no son la implementación final. Véase `docs/general/EC40_ESTADO_FINAL.md` para el modelo checksum/CRC8 validado.
+
 # Conclusión Final: Derivación de Tablas M y P
 
 ## ✅ Confirmado: Mismo Sensor Físico

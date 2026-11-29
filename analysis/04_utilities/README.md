@@ -1,6 +1,8 @@
 # 04 - Utilities / Utilidades
 
-Módulos reutilizables para codificación y decodificación del protocolo Oregon THN132N (EC40).
+Módulos históricos de análisis del protocolo Oregon THN132N (EC40).
+
+La implementación canónica final está en `tools/ec40_profile_generator.py`. Los módulos de esta carpeta conservan las LUT M/P del reverse engineering histórico y no deben usarse como generador universal.
 
 ## Módulo Principal
 
