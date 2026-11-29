@@ -198,7 +198,7 @@ Pos  Nibble   Descripció
 
 ### Perfil final desplegado
 
-El producto final es el firmware `derivados/oregonHA`, rama `esp32wroom-cc1101`, commit `6fb34be`.
+El producto final es el firmware `derivados/oregonHA`, rama `esp32wroom-cc1101`, commit `9da137b`.
 
 ```text
 House ID: 247
@@ -310,7 +310,7 @@ Investigació i implementació original.
 **Estado**: Estudio EC40 finalizado
 **Dataset canónico**: `analysis/ec40_capturas_validated.csv`
 **Implementación**: `tools/ec40_profile_generator.py`
-**Firmware estable**: subproyecto `oregonHA`, rama `esp32wroom-cc1101`, commit `6fb34be`
+**Firmware estable**: subproyecto `oregonHA`, rama `esp32wroom-cc1101`, commit `9da137b`
 
 
 ---

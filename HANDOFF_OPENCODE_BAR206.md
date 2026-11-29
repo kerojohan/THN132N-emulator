@@ -282,5 +282,5 @@ arduino-cli upload -p 192.168.1.52 --protocol network --fqbn esp32:esp32:esp32 -
 
 Tras cada carga captura al menos tres slots y documenta el resultado. Comprueba HTTP 200. Si OTA da Connection reset by peer, espera a que 192.168.1.52 vuelva a anunciarse y repite; no uses 192.168.1.73.
 
-No borres NVS durante una OTA, no hagas reset del BAR206 y no des por solucionado el problema solo porque rtl_433 muestre datos. El perfil final está versionado en `oregonHA`, commit `6fb34be`. Para cambios posteriores devuelve: causa probada, cambios exactos, comandos ejecutados, capturas/logs utilizados, desviaciones antes/después y estado de recepción real del BAR206.
+No borres NVS durante una OTA, no hagas reset del BAR206 y no des por solucionado el problema solo porque rtl_433 muestre datos. El perfil final está versionado en `oregonHA`, commit `9da137b`. Para cambios posteriores devuelve: causa probada, cambios exactos, comandos ejecutados, capturas/logs utilizados, desviaciones antes/después y estado de recepción real del BAR206.
 ```
