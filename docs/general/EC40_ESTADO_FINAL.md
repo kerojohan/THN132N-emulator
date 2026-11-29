@@ -82,7 +82,7 @@ python3 tools/ec40_profile_generator.py \
 
 Se pueden generar temperaturas BCD en `-99.9..99.9 °C` para cualquier House ID y canal válido si se conoce `q`. La aceptación por un monitor BAR206 debe verificarse físicamente para cada perfil utilizado.
 
-El firmware final probado mantiene `channel=1`, `House ID=247`, `q=0x8` y usa checksum/CRC8 EC40. Emite dos tramas idénticas por ráfaga, una sola ráfaga por ciclo, cada 39 s. La fase de emisión se conserva en NVS durante reinicios y OTA. La versión estable es el repositorio remoto `oregonHA`, commit `b2da8a6`, referenciado en `derivados/oregonHA`.
+El firmware final probado mantiene `channel=1`, `House ID=247`, `q=0x8` y usa checksum/CRC8 EC40. Emite dos tramas idénticas por ráfaga, una sola ráfaga por ciclo, cada 39 s. La fase de emisión se conserva en NVS durante reinicios y OTA. La versión estable es el repositorio remoto `oregonHA`, commit `31bf5c5`, referenciado en `derivados/oregonHA`.
 
 ## Material histórico
 

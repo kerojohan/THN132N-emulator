@@ -93,7 +93,7 @@ Aquests scripts van ser necessaris per arribar a la solució però **NO cal exec
 1. Abre `derivados/oregonHA/` en Arduino CLI.
 2. Compila con `esp32:esp32:esp32`.
 3. Verifica que el objetivo OTA es `oregon-http` en `192.168.1.52`.
-4. Usa la revisión publicada `b2da8a6` del firmware remoto `oregonHA`.
+4. Usa la revisión publicada `31bf5c5` del firmware remoto `oregonHA`.
 
 ### Generador Python
 ```bash
@@ -123,5 +123,5 @@ Consulta `analysis/05_documentation/` per veure documents històrics del procés
 ---
 
 **Versión**: Perfil final 2026-11-29
-**Firmware**: repositorio remoto `oregonHA`, commit `b2da8a6`, referenciado en `derivados/oregonHA`
+**Firmware**: repositorio remoto `oregonHA`, commit `31bf5c5`, referenciado en `derivados/oregonHA`
 **Perfil RF**: ID 247, canal 1, dos tramas por emisión, una ráfaga, 39 s

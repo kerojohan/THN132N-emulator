@@ -25,7 +25,7 @@ Un generador per al protocol de sensors Oregon Scientific THN132N (ID: EC40), de
 
 ### Perfil final desplegado: ESP32-WROOM + CC1101
 
-El firmware operativo está en el repositorio remoto `oregonHA`, commit publicado `b2da8a6`, referenciado desde `derivados/oregonHA`.
+El firmware operativo está en el repositorio remoto `oregonHA`, commit publicado `31bf5c5`, referenciado desde `derivados/oregonHA`.
 
 ```cpp
 const uint8_t OREGON_DEVICE_ID = 247;
@@ -287,7 +287,7 @@ Pos  Nibble   Descripció
 
 ### Perfil final desplegado
 
-El producto final es el firmware del repositorio remoto `oregonHA`, commit `b2da8a6`, referenciado en `derivados/oregonHA`.
+El producto final es el firmware del repositorio remoto `oregonHA`, commit `31bf5c5`, referenciado en `derivados/oregonHA`.
 
 ```text
 House ID: 247
@@ -399,7 +399,7 @@ Investigació i implementació original.
 **Estado**: Estudio EC40 finalizado
 **Dataset canónico**: `analysis/ec40_capturas_validated.csv`
 **Implementación**: `tools/ec40_profile_generator.py`
-**Firmware estable**: repositorio remoto `oregonHA`, commit `b2da8a6`, referenciado en `derivados/oregonHA`
+**Firmware estable**: repositorio remoto `oregonHA`, commit `31bf5c5`, referenciado en `derivados/oregonHA`
 
 
 ---
