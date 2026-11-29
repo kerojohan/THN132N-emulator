@@ -25,7 +25,7 @@ Un generador per al protocol de sensors Oregon Scientific THN132N (ID: EC40), de
 
 ### Perfil final desplegado: ESP32-WROOM + CC1101
 
-El firmware operativo está en el subproyecto `derivados/oregonHA`, rama `esp32wroom-cc1101`.
+El firmware operativo está en el repositorio remoto `oregonHA`, commit publicado `e5de801`, referenciado desde `derivados/oregonHA`.
 
 ```cpp
 const uint8_t OREGON_DEVICE_ID = 247;
@@ -40,16 +40,105 @@ El perfil genera una ráfaga con dos tramas idénticas, separadas por el gap int
 
 Para generar payloads de prueba se usa `tools/ec40_profile_generator.py`.
 
-### Opció 2: Python
+### Generador de payload Python
 
-```python
-from oregon_p_lut_complete import get_p
+El generador canónico es `tools/ec40_profile_generator.py`; no uses las LUT M/P históricas para el producto final.
 
-# Obtenir checksum P per temperatura i rolling code
-p = get_p(temp_celsius=20.5, nib7=0x2)
+```bash
+python3 tools/ec40_profile_generator.py \
+  --house 247 --channel 1 --q 8 --temperature 20.5
 ```
 
 ---
+
+## Guía para codificar y emitir una trama reconocible por BAR206
+
+### 1. Payload EC40
+
+El payload tiene 8 bytes, transmitidos después de la cabecera y la codificación Manchester:
+
+```text
+byte0..1  0xEC 0x40
+byte2     canal[7:4] | House ID[3:0]
+byte3     House ID[7:4] | q[3:0]
+byte4     temperatura: décimas[7:4] | unidades[3:0]
+byte5     decenas[7:4] | signo[3] | centenas[2:0]
+byte6     checksum Oregon v2.1
+byte7     CRC8 EC40
+```
+
+Canales EC40 válidos: `1`, `2` y `4`. No usar `3` como valor de canal del protocolo.
+
+`q` es un estado explícito; no se puede deducir universalmente a partir de House ID, canal y temperatura. El perfil BAR206 probado usa `q=0x8`.
+
+### 2. Checksum y CRC
+
+El checksum de `byte6` suma los 12 nibbles de `byte0..byte5`, conserva los 8 bits inferiores y los intercambia por nibbles:
+
+```text
+s = (suma de nibbles de byte0..byte5) & 0xFF
+byte6 = ((s & 0x0F) << 4) | (s >> 4)
+```
+
+El CRC de `byte7` procesa estos tres bytes:
+
+```text
+(canal << 4) | q
+(décimas << 4) | unidades
+(decenas << 4) | signo
+```
+
+Usa `init=0x4A`, polinomio MSB `0x07`, ocho iteraciones por byte y `xorout=0x59`; el resultado se refleja intercambiando sus nibbles.
+
+### 3. House ID y temperatura
+
+El House ID ocupa 8 bits y puede estar entre `0` y `255`. La temperatura se codifica en BCD a una décima, con el signo en `byte5`.
+
+Para generar un payload reproducible:
+
+```bash
+python3 tools/ec40_profile_generator.py \
+  --house 247 --channel 1 --q 8 --temperature 20.5
+```
+
+El generador rechaza canales no válidos y valida checksum/CRC contra el dataset canónico.
+
+### 4. Temporización por canal
+
+La cadencia externa depende del canal EC40:
+
+| Canal EC40 | Cadencia objetivo |
+|---:|---:|
+| `1` | aproximadamente 39 s |
+| `2` | aproximadamente 41 s |
+| `4` | aproximadamente 43 s |
+
+Cada emisión debe contener **2 tramas idénticas**, separadas por el gap interno Oregon. El emisor original observado y el perfil final no hacen una segunda ráfaga a los pocos segundos; una segunda ráfaga a `+9 s` fue un error del clon y debe evitarse.
+
+### 5. Modulación y comprobación
+
+La señal usa OOK/ASK en torno a 433,92 MHz. La trama física se construye así:
+
+```text
+cabecera: 55 55 55 55 99
+carga: 8 bytes EC40 con nibbles intercambiados
+datos: cada byte de la carga se transmite LSB-first
+codificación: Manchester, 2 semibits por bit
+longitud: 40 bits de cabecera + 128 bits Manchester = 168 bits
+```
+
+En el perfil final CC1101 se validaron `invert=true`, `PKTCTRL0=0x32`, `2000 bps`, `HIGH=496 us`, `LOW=480 us` y gap interno configurado de `8714 us`.
+
+Para cambiar de canal no basta con modificar `OREGON_CHANNEL`: hay que usar también el periodo correspondiente (`39`, `41` o `43 s`) en `OREGON_CONTINUOUS_PERIOD_SEC/MS`. El perfil desplegado está fijado en canal 1 y 39 s.
+
+Para validar por SDR:
+
+```bash
+rtl_433 -R 12 -M time:iso -M level \
+  -f 433920000 -s 250k -g 19.2 -F json -T 180s
+```
+
+El perfil final debe decodificarse como `id=247`, `channel=1`, dos líneas consecutivas por emisión y deltas de aproximadamente 39 s. La aceptación definitiva se comprueba en el BAR206, no solo en `rtl_433`.
 
 ## 📊 Descobriments Principals
 
@@ -198,7 +287,7 @@ Pos  Nibble   Descripció
 
 ### Perfil final desplegado
 
-El producto final es el firmware `derivados/oregonHA`, rama `esp32wroom-cc1101`, commit `6828b3d`.
+El producto final es el firmware del repositorio remoto `oregonHA`, commit `e5de801`, referenciado en `derivados/oregonHA`.
 
 ```text
 House ID: 247
@@ -310,7 +399,7 @@ Investigació i implementació original.
 **Estado**: Estudio EC40 finalizado
 **Dataset canónico**: `analysis/ec40_capturas_validated.csv`
 **Implementación**: `tools/ec40_profile_generator.py`
-**Firmware estable**: subproyecto `oregonHA`, rama `esp32wroom-cc1101`, commit `6828b3d`
+**Firmware estable**: repositorio remoto `oregonHA`, commit `e5de801`, referenciado en `derivados/oregonHA`
 
 
 ---

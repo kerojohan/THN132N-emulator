@@ -17,6 +17,26 @@ byte 7     CRC adicional
 
 `q` es un estado explícito de la sesión/sensor. No se ha demostrado que pueda calcularse a partir de House ID, canal y temperatura. La representación histórica `R12=(q<<8)|byte7` sirve para analizar capturas, pero no convierte `q` en una tabla universal.
 
+## Perfil de temporización por canal
+
+La cadencia externa observada depende del canal EC40 y debe configurarse junto con la identidad y el payload:
+
+| Canal EC40 | Periodo aproximado |
+|---:|---:|
+| `1` | `39 s` |
+| `2` | `41 s` |
+| `4` | `43 s` |
+
+Cada ciclo contiene una única ráfaga de dos tramas idénticas. El gap entre esas dos tramas es interno a la ráfaga; no debe añadirse una segunda ráfaga separada aproximadamente 9 s.
+
+## Formato físico de la trama
+
+La emisión usa la cabecera `55 55 55 55 99`, seguida de los 8 bytes EC40 con nibbles intercambiados. La carga se codifica byte a byte en orden LSB-first mediante Manchester, con 168 bits físicos en total: 40 bits de cabecera y 128 bits Manchester.
+
+## Emisión RF compatible
+
+La trama se transmite como OOK/ASK alrededor de 433,92 MHz, con cabecera Oregon, reflexión de nibbles, codificación Manchester y dos copias idénticas por ciclo. La comprobación mediante `rtl_433` es necesaria, pero la aceptación final debe verificarse en el BAR206.
+
 ## Fórmulas canónicas
 
 Checksum de `byte6`:
@@ -62,7 +82,7 @@ python3 tools/ec40_profile_generator.py \
 
 Se pueden generar temperaturas BCD en `-99.9..99.9 °C` para cualquier House ID y canal válido si se conoce `q`. La aceptación por un monitor BAR206 debe verificarse físicamente para cada perfil utilizado.
 
-El firmware final probado mantiene `channel=1`, `House ID=247`, `q=0x8` y usa checksum/CRC8 EC40. Emite dos tramas idénticas por ráfaga, una sola ráfaga por ciclo, cada 39 s. La fase de emisión se conserva en NVS durante reinicios y OTA. La versión estable es `oregonHA`, rama `esp32wroom-cc1101`, commit `6828b3d`.
+El firmware final probado mantiene `channel=1`, `House ID=247`, `q=0x8` y usa checksum/CRC8 EC40. Emite dos tramas idénticas por ráfaga, una sola ráfaga por ciclo, cada 39 s. La fase de emisión se conserva en NVS durante reinicios y OTA. La versión estable es el repositorio remoto `oregonHA`, commit `e5de801`, referenciado en `derivados/oregonHA`.
 
 ## Material histórico
 
